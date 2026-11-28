@@ -1,0 +1,73 @@
+# ---------------------------------------------------------------- weights and tensors
+# Checkpoints are NOT redistributable (author-released ReCLIP++ files); see README.
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+*.bin
+weights/
+checkpoints/
+
+# ---------------------------------------------------------------- datasets and generated data
+data/
+datasets/
+dataset/
+VOCdevkit/
+VOC2010/
+VOC2012/
+CityScapes/
+Cityscapes/
+COCOStuff*/
+ADEChallengeData2016/
+annotations/
+leftImg8bit/
+gtFine/
+
+# ---------------------------------------------------------------- run outputs and caches
+out/
+outputs/
+output/
+runs/
+work/
+logs/
+log/
+_rendered_configs/
+*.log
+*.npz
+*.npy
+cache/
+.cache/
+lcache/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# ---------------------------------------------------------------- local machine configuration
+# paths.yaml holds absolute machine paths; only paths.example.yaml is tracked.
+paths.yaml
+evaluation/snapshot/paths.yaml
+.env
+.env.*
+*.key
+*.pem
+*secret*
+*credential*
+
+# ---------------------------------------------------------------- images and archives
+*.jpg
+*.jpeg
+*.png
+*.tif
+*.tiff
+*.zip
+*.tar
+*.tar.gz
+*.7z
+*.synctex.gz
+
+# ---------------------------------------------------------------- editors and OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
