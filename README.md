@@ -8,22 +8,16 @@ The evaluation uses a frozen ReCLIP++ baseline and studies the transfer of a sou
 
 ## 1. Installation
 
-| Component | Version |
-|---|---|
-| Python | 3.10.19 |
-| PyTorch | 2.11.0.dev20260214+cu128 |
-| CUDA | 12.8 |
+We use Python 3.10 and PyTorch 2.11 with CUDA 12.8.
+
+Install the required packages:
 
 ```bash
-conda create -n rglp python=3.10
-conda activate rglp
 pip install -r requirements.txt
 ```
 
-This repository provides the refinement modules and evaluation entry points. It runs on top of a
-ReCLIP++ checkout and its released per-dataset weights, which must be obtained separately.
-
-Set the paths before running anything (PowerShell):
+This repository builds on ReCLIP__ and uses its released pretrained weights.
+Please download the corresponding checkpoints and update the dataset and checkpoint paths in the configuration files.
 
 ```powershell
 $env:RECLIPPP_ROOT   = "D:\path\to\patched\reclippp"    # patched ReCLIP++ checkout
