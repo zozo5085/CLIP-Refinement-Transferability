@@ -16,7 +16,7 @@ Install the required packages:
 pip install -r requirements.txt
 ```
 
-This repository builds on ReCLIP__ and uses its released pretrained weights.
+This repository builds on [ReCLIP++](https://github.com/dogehhh/ReCLIP) and uses its released pretrained weights.
 Please download the corresponding checkpoints and update the dataset and checkpoint paths in the configuration files.
 
 ```powershell
