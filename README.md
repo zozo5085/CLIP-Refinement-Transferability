@@ -90,9 +90,6 @@ $DATA_ROOT/
     └── gtFine/...
 ```
 
-COCO-Stuff-27 uses the 27-class coarse protocol (`_27labelTrainIds.png`) and keeps its own label
-convention without zero-label reduction. Cityscapes image/label pairs are read from `train.txt` and
-`val.txt`. Class-retention thresholds (`TEST.PD`) are fixed per dataset in the configs.
 
 ---
 
