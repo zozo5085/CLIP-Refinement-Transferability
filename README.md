@@ -1,6 +1,8 @@
 # On the Transferability of Reliability-Guided Logit Purification in Training-Free CLIP Semantic Segmentation
 
-PyTorch implementation of reliability-guided logit refinement for CLIP-based semantic segmentation.
+This repository provides the PyTorch implementation of reliability-guided logit refinement for training-free CLIP semantic segmentation.
+
+The evaluation uses a frozen ReCLIP++ baseline and studies the transfer of a source-selected refinement profile across five datasets.
 
 ---
 
@@ -69,8 +71,7 @@ Dataset layout, as read by `src/preprocess.py`:
 
 Dataset structure:
 
-Maskclip/
-└── data/
+$DATA_ROOT/
     ├── VOCdevkit/
     │   ├── VOC2012/
     │   │   ├── JPEGImages/
@@ -90,74 +91,16 @@ Maskclip/
         ├── images/{train2017,val2017}/
         └── annotations/{train2017,val2017}/
 
-```
 
+# Baseline
+python scripts/run_eval.py --cfg configs/journal/voc_base.yaml
 
----
+# Confidence
+python scripts/run_eval.py --cfg configs/journal/voc_conf.yaml
 
-## 3. Evaluation
+# Entropy
+python scripts/run_eval.py --cfg configs/journal/voc_ent.yaml
 
-Replace `voc` with `coco27`, `context`, `cityscapes` or `ade20k` to run another dataset.
+# Flip-TTA
+python scripts/run_eval.py --cfg configs/journal/voc_base.yaml --flip
 
-### Baseline
-
-```powershell
-python scripts\run_eval.py --cfg configs\journal\voc_base.yaml `
-    --model RECLIPPP --model_module model.model --scales 1.0
-```
-
-### Full Refinement (URD + PGLP + DTLR)
-
-```powershell
-python scripts\run_eval.py --cfg configs\journal\voc_conf.yaml `
-    --model RECLIPPP --model_module model.model_sfp_dtlr --scales 1.0
-```
-
-### Entropy Profile
-
-```powershell
-python scripts\run_eval.py --cfg configs\journal\voc_ent.yaml `
-    --model RECLIPPP --model_module model.model_sfp_dtlr --scales 1.0
-```
-
-### Flip-TTA
-
-```powershell
-python scripts\run_eval.py --cfg configs\journal\voc_base.yaml `
-    --model RECLIPPP --model_module model.model --scales 1.0 --flip
-```
-
-List the files an arm would read, without loading a model:
-
-```powershell
-python scripts\run_eval.py --cfg configs\journal\voc_base.yaml --dry_list
-```
-
-`run_eval.py` forwards `--help` to the downstream script, so `--cfg` is always required.
-
-### Scoring
-
-```powershell
-python evaluation\score_arms.py --dataset voc --cfg configs\journal\voc_base.yaml `
-    --base $env:OUT_ROOT\voc_base --arm full=$env:OUT_ROOT\voc_conf --B 10000
-```
-
-`--arm NAME=DIR` is repeatable, so several arms can be scored against one baseline:
-
-```powershell
-python evaluation\score_arms.py --dataset voc --cfg configs\journal\voc_base.yaml `
-    --base $env:OUT_ROOT\voc_base `
-    --arm full=$env:OUT_ROOT\voc_conf `
-    --arm entropy=$env:OUT_ROOT\voc_ent `
-    --arm flip=$env:OUT_ROOT\voc_flip --B 10000
-```
-
-For PASCAL Context, pass the official 5,105-id validation list:
-
-```powershell
-python evaluation\score_arms.py --dataset context --cfg configs\journal\context_base.yaml `
-    --id_list data_lists\context_stdval_5105.txt `
-    --base $env:OUT_ROOT\context_base --arm full=$env:OUT_ROOT\context_conf --B 10000
-```
-
-See `docs/reproduction.md` for the complete run-through.
