@@ -66,28 +66,30 @@ CLIP-Refinement-Transferability/
 Dataset layout, as read by `src/preprocess.py`:
 
 ```
-$DATA_ROOT/
-├── VOC2012/                      # voc
-│   ├── JPEGImages/<id>.jpg
-│   └── SegmentationClass/<id>.png
-│
-├── VOC2010/                      # context
-│   ├── JPEGImages/<id>.jpg
-│   └── SegmentationClassContext/<id>.png
-│
-├── COCOStuff27/                  # coco27  (loader key: "stuff")
-│   ├── images/val2017/<id>.jpg
-│   └── annotations/val2017/<id>_27labelTrainIds.png
-│
-├── ADEChallengeData2016/         # ade20k
-│   ├── images/validation/<id>.jpg
-│   └── annotations/validation/<id>.png
-│
-└── CityScapes/                   # cityscapes
-    ├── train.txt                 # lines: "<image_path> <label_path>", relative to DATA_ROOT
-    ├── val.txt
-    ├── leftImg8bit/...
-    └── gtFine/...
+
+Dataset structure:
+
+Maskclip/
+└── data/
+    ├── VOCdevkit/
+    │   ├── VOC2012/
+    │   │   ├── JPEGImages/
+    │   │   ├── SegmentationClass/
+    │   │   └── ImageSets/Segmentation/
+    │   └── VOC2010/
+    │       ├── JPEGImages/
+    │       ├── SegmentationClassContext/
+    │       └── ImageSets/SegmentationContext/
+    ├── ADEChallengeData2016/
+    │   ├── images/{training,validation}/
+    │   └── annotations/{training,validation}/
+    ├── cityscapes/
+    │   ├── leftImg8bit/{train,val}/
+    │   └── gtFine/{train,val}/
+    └── coco_stuff164k/
+        ├── images/{train2017,val2017}/
+        └── annotations/{train2017,val2017}/
+
 ```
 
 
