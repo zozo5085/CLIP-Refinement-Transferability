@@ -1,0 +1,18 @@
+# Class-pruning threshold TEST.PD per dataset (hard prune of classes whose max softmax(x10) confidence < PD).
+# Values are the authors' released test configs of ReCLIP++ (upstream commit d2bf59c, config/*_test_ori_cfg.yaml);
+# verified 2026-11-11 with `git show d2bf59c:config/<ds>_test_ori_cfg.yaml`.
+# Resize SCALE = [2048, short side]; short side listed for reference.
+TEST_PD:
+  voc: 1.0
+  coco27: 0.95
+  context: 0.85
+  cityscapes: 0.5
+  ade20k: 0.5
+SCALE_SHORT_SIDE:
+  voc: 336
+  coco27: 512
+  context: 448
+  cityscapes: 448
+  ade20k: 512
+UPSTREAM_SOURCE_COMMIT: d2bf59c
+UPSTREAM_SOURCE_FILES: config/{voc,context,ade,cityscapes,coco}_test_ori_cfg.yaml

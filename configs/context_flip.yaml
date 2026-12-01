@@ -1,0 +1,22 @@
+RUN: {MODEL_MODULE: model.model, FLIP: true}
+DATASET:
+  NAME: context
+  NUM_CLASSES: 59
+  DATAROOT: ${DATA_ROOT}/VOC2010/
+  SCALE: [2048, 448]
+  RATIO_RANGE: [0.5, 2.0]
+  CROP_SIZE: [480, 480]
+  CAT_MAX_RATIO: 0.75
+  IMG_NORM_CFG:
+    MEAN: [122.771, 116.746, 104.094]
+    STD: [68.501, 66.632, 70.323]
+    RGB: true
+  TEXT_WEIGHT: ${PKG_ROOT}/checkpoints/text/context_ViT16_clip_text_alpha.pth
+  REDUCE_ZERO_LABEL: true
+MODEL: {FEATURE_EXTRACTOR: vit, TEXT_CHANNEL: 512, VISUAL_CHANNEL: 768, TRAINING: false}
+TEST: {BATCH_SIZE: 1, PD: 0.85, ReCLIP_PD: 0.6}
+EVAL_METRIC: miou
+SAVE_DIR: ${OUT_ROOT}/context_flip/
+LOAD_PATH: ${PKG_ROOT}/checkpoints/context.pth
+VAL_LIST: ${PKG_ROOT}/data_lists/context_stdval_5105.txt
+NUM_WORKERS: 4
