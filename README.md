@@ -62,3 +62,13 @@ python scripts/run_eval.py --cfg configs/voc_ent.yaml
 python scripts/run_eval.py --cfg configs/voc_base.yaml --flip
 ```
 
+
+## Evaluation
+
+Compute mIoU and paired bootstrap confidence intervals:
+
+```bash
+python evaluation/score_arms.py --cfg configs/voc_base.yaml --arm full=configs/voc_conf.yaml --arm entropy=configs/voc_ent.yaml --arm flip=configs/voc_flip.yaml
+```
+
+
