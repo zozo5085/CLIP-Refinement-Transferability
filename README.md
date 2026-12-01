@@ -50,15 +50,15 @@ Run inference on PASCAL VOC using the following configurations:
 
 ```bash
 # Baseline
-python scripts/run_eval.py --cfg configs/journal/voc_base.yaml
+python scripts/run_eval.py --cfg configs/voc_base.yaml
 
 # Confidence-based refinement
-python scripts/run_eval.py --cfg configs/journal/voc_conf.yaml
+python scripts/run_eval.py --cfg configs/voc_conf.yaml
 
 # Entropy-based refinement
-python scripts/run_eval.py --cfg configs/journal/voc_ent.yaml
+python scripts/run_eval.py --cfg configs/voc_ent.yaml
 
 # Flip-TTA
-python scripts/run_eval.py --cfg configs/journal/voc_base.yaml --flip
+python scripts/run_eval.py --cfg configs/voc_base.yaml --flip
 ```
 
