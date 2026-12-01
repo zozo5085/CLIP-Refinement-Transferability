@@ -59,7 +59,7 @@ python scripts/run_eval.py --cfg configs/voc_conf.yaml
 python scripts/run_eval.py --cfg configs/voc_ent.yaml
 
 # Flip-TTA
-python scripts/run_eval.py --cfg configs/voc_base.yaml --flip
+python scripts/run_eval.py --cfg configs/voc_flip.yaml
 ```
 
 
