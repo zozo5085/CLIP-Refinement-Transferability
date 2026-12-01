@@ -38,11 +38,11 @@ $DATA_ROOT/
 
 Download the pretrained checkpoints:
 
-- [ADE20K](https://github.com/dogehhh/ReCLIP#weight)
-- [PASCAL VOC](https://github.com/dogehhh/ReCLIP#weight)
-- [PASCAL Context](https://github.com/dogehhh/ReCLIP#weight)
-- [COCO-Stuff](https://github.com/dogehhh/ReCLIP#weight)
-- [Cityscapes](https://github.com/dogehhh/ReCLIP#weight)
+- [ADE20K](https://drive.google.com/file/d/1JrWqxs_7TGqoSq2LsOMq0xe_19fkKrp-/view?usp=sharing)
+- [PASCAL VOC](https://drive.google.com/file/d/1UxQY-tpjCLueIyPKIUaqD86qtdeHEWfu/view?usp=sharing)
+- [PASCAL Context](https://drive.google.com/file/d/1xB_qEIW4u45OA-niaTE_717r5ZteQFR8/view?usp=drive_link)
+- [COCO-Stuff](https://drive.google.com/file/d/1AsFUfLOct2ovsGkGXHkVg0TurtiDO0WA/view?usp=sharing)
+- [Cityscapes](https://drive.google.com/file/d/1S46uiuT0XrPO8smdq2yg6dnCe0i5o8TE/view?usp=sharing)
 
 ## Inference
 
