@@ -20,7 +20,7 @@ RT = pkg_paths.reclippp_root()
 HERE = os.path.dirname(os.path.abspath(__file__))
 FIX = os.path.join(os.path.dirname(HERE), "data_lists")
 H1_TXT = os.path.join(FIX, "official_59_labels.txt")
-H0_CSV = os.path.join(FIX, "context_class_map_alpha_to_h0.csv")
+H0_CSV = os.path.join(FIX, "context_class_map.csv")
 DS_INDEX = {"voc": 0, "context": 1, "ade20k": 2, "coco27": 3, "cityscapes": 4}
 def _data_root(sub):
     r = os.environ.get("DATA_ROOT")
