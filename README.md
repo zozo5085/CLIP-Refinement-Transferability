@@ -25,29 +25,13 @@ $env:OUT_ROOT        = "D:\path\to\outputs"
 ## Data Preparation
 
 Organize the datasets as follows:
-
 ```text
 $DATA_ROOT/
-├── VOCdevkit/
-│   ├── VOC2012/
-│   │   ├── JPEGImages/
-│   │   ├── SegmentationClass/
-│   │   └── ImageSets/Segmentation/
-│   └── VOC2010/
-│       ├── JPEGImages/
-│       ├── SegmentationClassContext/
-│       └── ImageSets/SegmentationContext/
-├── ADEChallengeData2016/
-│   ├── images/{training,validation}/
-│   └── annotations/{training,validation}/
-├── cityscapes/
-│   ├── train.txt
-│   ├── val.txt
-│   ├── leftImg8bit/{train,val}/
-│   └── gtFine/{train,val}/
-└── coco_stuff164k/
-    ├── images/{train2017,val2017}/
-    └── annotations/{train2017,val2017}/
+├── VOC2012/                 # JPEGImages/, SegmentationClass/, ImageSets/Segmentation/val.txt
+├── VOC2010/                 # PASCAL Context: JPEGImages/, SegmentationClassContext/
+├── COCOStuff27/             # images/val2017/, annotations/val2017/<id>_27labelTrainIds.png
+├── CityScapes/              # leftImg8bit/{train,train_extra,val}/, gtFine/, gtCoarse/
+└── ADEChallengeData2016/    # images/validation/, annotations/validation/
 ```
 
 ## Inference
