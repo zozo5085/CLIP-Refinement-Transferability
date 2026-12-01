@@ -34,14 +34,15 @@ $DATA_ROOT/
 └── ADEChallengeData2016/    # images/validation/, annotations/validation/
 ```
 
-##Checkpoint
-```text
-[ADE20K](https://drive.google.com/file/d/1JrWqxs_7TGqoSq2LsOMq0xe_19fkKrp-/view?usp=sharing)
-[Pascal VOC](https://drive.google.com/file/d/1UxQY-tpjCLueIyPKIUaqD86qtdeHEWfu/view?usp=sharing)
-[Pascal Context](https://drive.google.com/file/d/1xB_qEIW4u45OA-niaTE_717r5ZteQFR8/view?usp=sharing)
-[COCO Stuff](https://drive.google.com/file/d/1AsFUfLOct2ovsGkGXHkVg0TurtiDO0WA/view?usp=sharing)
-[Cityscapes](https://drive.google.com/file/d/1S46uiuT0XrPO8smdq2yg6dnCe0i5o8TE/view?usp=sharing)
-```
+## Checkpoints
+
+Download the pretrained checkpoints:
+
+- [ADE20K](https://github.com/dogehhh/ReCLIP#weight)
+- [PASCAL VOC](https://github.com/dogehhh/ReCLIP#weight)
+- [PASCAL Context](https://github.com/dogehhh/ReCLIP#weight)
+- [COCO-Stuff](https://github.com/dogehhh/ReCLIP#weight)
+- [Cityscapes](https://github.com/dogehhh/ReCLIP#weight)
 
 ## Inference
 
